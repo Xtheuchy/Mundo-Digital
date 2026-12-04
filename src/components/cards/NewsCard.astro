@@ -1,0 +1,154 @@
+---
+import type { Publicacion } from '../../service/bloggerService';
+
+interface Props {
+	noticia: Publicacion;
+}
+
+const { noticia } = Astro.props;
+---
+
+<article class="card">
+	<a
+		href={noticia.url}
+		class:list={['card-enlace', { 'sin-imagen': !noticia.imagen }]}
+		target="_blank"
+		rel="noopener noreferrer"
+	>
+		{noticia.imagen && (
+			<figure class="card-imagen">
+				<img src={noticia.imagen} alt={noticia.titulo} loading="lazy" />
+			</figure>
+		)}
+
+		<div class="card-contenido">
+			<span class="categoria">{noticia.categoria}</span>
+			<h3>{noticia.titulo}</h3>
+			<p class="resumen">{noticia.resumen}</p>
+
+			<div class="meta">
+				<span class="autor">Por {noticia.autor}</span>
+				<span>·</span>
+				<time datetime={noticia.fecha}>{noticia.fecha}</time>
+			</div>
+		</div>
+	</a>
+</article>
+
+<style>
+	.card {
+		background-color: #ffffff;
+		border: 1px solid #e6edf7;
+		border-radius: 12px;
+		overflow: hidden;
+		transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+	}
+
+	.card:hover {
+		border-color: #c2d6ff;
+		transform: translateY(-2px);
+		box-shadow: 0 8px 24px rgba(11, 18, 32, 0.06);
+	}
+
+	.card-enlace {
+		display: grid;
+		grid-template-columns: 260px 1fr;
+		align-items: stretch;
+		color: inherit;
+	}
+
+	.card-enlace.sin-imagen {
+		grid-template-columns: 1fr;
+	}
+
+	.card-imagen {
+		background-color: #edf4ff;
+		overflow: hidden;
+		height: 195px;
+	}
+
+	.card-imagen img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+		transition: transform 0.4s ease;
+	}
+
+	.card:hover .card-imagen img {
+		transform: scale(1.04);
+	}
+
+	.card-contenido {
+		padding: 18px 22px;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+		gap: 10px;
+	}
+
+	.categoria {
+		background-color: #0052ff;
+		color: #ffffff;
+		font-size: 11px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		padding: 4px 10px;
+		border-radius: 6px;
+	}
+
+	h3 {
+		font-size: 20px;
+		font-weight: 700;
+		line-height: 1.3;
+		color: #0b1220;
+		transition: color 0.2s;
+	}
+
+	.card:hover h3 {
+		color: #0052ff;
+	}
+
+	.resumen {
+		font-size: 14px;
+		line-height: 1.55;
+		color: #475569;
+	}
+
+	.meta {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 8px;
+		font-size: 13px;
+		color: #64748b;
+		margin-top: 2px;
+	}
+
+	.autor {
+		color: #334155;
+		font-weight: 500;
+	}
+
+	/* Responsivo */
+	@media (max-width: 720px) {
+		.card-enlace {
+			grid-template-columns: 1fr;
+		}
+
+		.card-imagen {
+			height: 200px;
+			min-height: 0;
+		}
+
+		.card-contenido {
+			padding: 16px;
+		}
+
+		h3 {
+			font-size: 18px;
+		}
+	}
+</style>

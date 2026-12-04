@@ -1,0 +1,207 @@
+<section class="newsletter" aria-label="Suscripción al boletín">
+	<div class="contenedor" data-aos="zoom-in">
+		<div class="texto">
+			<span class="icono" aria-hidden="true">
+				<svg
+					width="26"
+					height="26"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<rect x="2" y="4" width="20" height="16" rx="2"></rect>
+					<path d="M2 6l10 7 10-7"></path>
+				</svg>
+			</span>
+
+			<div>
+				<h2>Recibe las mejores noticias en tu correo</h2>
+				<p>Un resumen semanal con las novedades más importantes.</p>
+			</div>
+		</div>
+
+		<form class="formulario" id="form-newsletter">
+			<div class="campo">
+				<svg
+					width="18"
+					height="18"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<rect x="2" y="4" width="20" height="16" rx="2"></rect>
+					<path d="M2 6l10 7 10-7"></path>
+				</svg>
+				<input
+					type="email"
+					name="correo"
+					placeholder="Tu correo electrónico"
+					aria-label="Tu correo electrónico"
+					required
+				/>
+			</div>
+
+			<button type="submit">Suscribirme →</button>
+		</form>
+	</div>
+	<p class="mensaje" id="mensaje-newsletter" aria-live="polite"></p>
+</section>
+
+<script>
+	const form = document.getElementById('form-newsletter') as HTMLFormElement | null;
+	const mensaje = document.getElementById('mensaje-newsletter');
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		if (mensaje) {
+			mensaje.textContent = '¡Gracias por suscribirte a Mundo Digital!';
+		}
+		form.reset();
+	});
+</script>
+
+<style>
+	.newsletter {
+		background-color: #0052ff;
+		color: #ffffff;
+		padding: 32px 24px;
+	}
+
+	.contenedor {
+		max-width: 1200px;
+		margin: 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 28px;
+	}
+
+	.texto {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+	}
+
+	.icono {
+		width: 48px;
+		height: 48px;
+		border-radius: 12px;
+		background-color: rgba(255, 255, 255, 0.16);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	h2 {
+		font-size: 22px;
+		font-weight: 800;
+		line-height: 1.25;
+	}
+
+	.texto p {
+		font-size: 14px;
+		color: rgba(255, 255, 255, 0.88);
+		margin-top: 4px;
+	}
+
+	.formulario {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		flex: 1;
+		max-width: 500px;
+	}
+
+	.campo {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		background-color: #ffffff;
+		color: #64748b;
+		padding: 0 14px;
+		border-radius: 10px;
+		height: 46px;
+	}
+
+	.campo input {
+		width: 100%;
+		border: none;
+		outline: none;
+		font-size: 14px;
+		color: #0b1220;
+		background: transparent;
+	}
+
+	button {
+		height: 46px;
+		padding: 0 22px;
+		border: none;
+		border-radius: 10px;
+		background-color: #00d4ff;
+		color: #0b1220;
+		font-size: 15px;
+		font-weight: 700;
+		white-space: nowrap;
+		cursor: pointer;
+		transition: background-color 0.2s, transform 0.2s;
+	}
+
+	button:hover {
+		background-color: #38e1ff;
+		transform: translateY(-1px);
+	}
+
+	.mensaje {
+		max-width: 1200px;
+		margin: 10px auto 0;
+		font-size: 14px;
+		font-weight: 600;
+		color: #e0f7ff;
+		text-align: right;
+	}
+
+	.mensaje:empty {
+		display: none;
+	}
+
+	/* Responsivo */
+	@media (max-width: 900px) {
+		.contenedor {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 20px;
+		}
+
+		.formulario {
+			max-width: 100%;
+		}
+
+		.mensaje {
+			text-align: left;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.newsletter {
+			padding: 28px 18px;
+		}
+
+		h2 {
+			font-size: 19px;
+		}
+
+		.formulario {
+			flex-direction: column;
+			align-items: stretch;
+		}
+	}
+</style>

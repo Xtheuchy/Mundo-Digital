@@ -1,0 +1,138 @@
+---
+interface RedSocial {
+	nombre: string;
+	href: string;
+	icono: string;
+}
+
+interface Props {
+	nombre: string;
+	rol: string;
+	foto: string;
+	redes: RedSocial[];
+}
+
+const { nombre, rol, foto, redes } = Astro.props;
+---
+
+<article class="card-equipo">
+	<figure class="avatar">
+		<img src={foto} alt={nombre} />
+	</figure>
+
+	<div class="info">
+		<h3>{nombre}</h3>
+		<span class="rol">{rol}</span>
+
+		<ul class="redes">
+			{
+				redes.map((red) => (
+					<li>
+						<a
+							href={red.href}
+							aria-label={`${red.nombre} de ${nombre}`}
+							target="_blank"
+							rel="noopener noreferrer"
+							set:html={red.icono}
+						/>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</article>
+
+<style>
+	.card-equipo {
+		height: 100%;
+		background-color: #ffffff;
+		border: 1px solid #e6edf7;
+		border-radius: 14px;
+		padding: 20px;
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+	}
+
+	.card-equipo:hover {
+		border-color: #c2d6ff;
+		transform: translateY(-3px);
+		box-shadow: 0 8px 24px rgba(11, 18, 32, 0.06);
+	}
+
+	.avatar {
+		width: 78px;
+		height: 78px;
+		border-radius: 12px;
+		background-color: #edf4ff;
+		border: 1px dashed #b8d0ff;
+		overflow: hidden;
+		flex-shrink: 0;
+	}
+
+	.avatar img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.info {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	h3 {
+		font-size: 17px;
+		font-weight: 700;
+		line-height: 1.25;
+		color: #0b1220;
+	}
+
+	.rol {
+		background-color: #edf4ff;
+		color: #0052ff;
+		font-size: 12px;
+		font-weight: 700;
+		padding: 4px 10px;
+		border-radius: 6px;
+	}
+
+	.redes {
+		margin-top: 2px;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.redes a {
+		width: 32px;
+		height: 32px;
+		border-radius: 8px;
+		background-color: #f8fafc;
+		color: #475569;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: background-color 0.2s, color 0.2s;
+	}
+
+	.redes a:hover {
+		background-color: #edf4ff;
+		color: #0052ff;
+	}
+
+	@media (max-width: 440px) {
+		.card-equipo {
+			flex-direction: column;
+			text-align: center;
+		}
+
+		.info {
+			align-items: center;
+		}
+	}
+</style>

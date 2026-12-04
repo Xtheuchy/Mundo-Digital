@@ -1,0 +1,91 @@
+---
+import type { Publicacion } from '../../service/bloggerService';
+import NewsCard from '../cards/NewsCard.astro';
+
+interface Props {
+	noticias: Publicacion[];
+}
+
+const { noticias } = Astro.props;
+---
+
+{
+	noticias.length > 0 && (
+		<section id="ultimas-noticias" class="ultimas-noticias">
+			<div class="contenedor">
+				<header class="cabecera" data-aos="fade-up">
+					<h2>Últimas noticias</h2>
+					<a href="https://digitalmundo01.blogspot.com/" target="_blank" rel="noopener noreferrer" class="ver-mas">
+						Ver más noticias →
+					</a>
+				</header>
+
+				<div class="lista-noticias">
+					{noticias.map((noticia, index) => (
+						<div data-aos="fade-up" data-aos-delay={index * 100}>
+							<NewsCard noticia={noticia} />
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.ultimas-noticias {
+		background-color: #ffffff;
+		padding: 48px 24px;
+	}
+
+	.contenedor {
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.cabecera {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: 24px;
+	}
+
+	h2 {
+		font-size: 26px;
+		font-weight: 800;
+		color: #0b1220;
+		padding-left: 14px;
+		border-left: 4px solid #0052ff;
+		line-height: 1.2;
+	}
+
+	.ver-mas {
+		font-size: 14px;
+		font-weight: 600;
+		color: #0052ff;
+		white-space: nowrap;
+		transition: opacity 0.2s;
+	}
+
+	.ver-mas:hover {
+		opacity: 0.8;
+	}
+
+	.lista-noticias {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+	}
+
+	/* Responsivo */
+	@media (max-width: 720px) {
+		.ultimas-noticias {
+			padding: 36px 18px;
+		}
+
+		h2 {
+			font-size: 22px;
+		}
+	}
+</style>

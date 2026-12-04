@@ -1,0 +1,49 @@
+---
+interface Props {
+	nombre: string;
+	icono: string;
+}
+
+const { nombre, icono } = Astro.props;
+---
+
+<div class="card-categoria">
+	<span class="icono" set:html={icono} aria-hidden="true" />
+	<span class="nombre">{nombre}</span>
+</div>
+
+<style>
+	.card-categoria {
+		height: 100%;
+		background-color: #edf4ff;
+		border: 1px solid #e1ecff;
+		border-radius: 12px;
+		padding: 20px 12px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		text-align: center;
+		transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+	}
+
+	.card-categoria:hover {
+		background-color: #e1ecff;
+		border-color: #0052ff;
+		transform: translateY(-3px);
+	}
+
+	.icono {
+		color: #0052ff;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.nombre {
+		font-size: 14px;
+		font-weight: 700;
+		color: #0b1220;
+	}
+</style>

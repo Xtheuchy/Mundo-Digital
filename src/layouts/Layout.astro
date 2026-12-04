@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import 'aos/dist/aos.css';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" href="/favicon.webp" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Mundo Digital</title>
+	</head>
+	<body>
+		<slot />
+
+		<script>
+			import AOS from 'aos';
+
+			AOS.init({
+				duration: 650,
+				easing: 'ease-out-cubic',
+				once: true,
+				offset: 60,
+			});
+
+			// Scroll suave en enlaces internos
+			function scrollSuave(destinoY: number, duracion = 550) {
+				const inicioY = window.scrollY;
+				const distancia = destinoY - inicioY;
+				let inicioTiempo: number | null = null;
+
+				function paso(tiempoActual: number) {
+					if (inicioTiempo === null) inicioTiempo = tiempoActual;
+					const progreso = Math.min((tiempoActual - inicioTiempo) / duracion, 1);
+					const suave = 1 - Math.pow(1 - progreso, 3);
+					window.scrollTo(0, inicioY + distancia * suave);
+
+					if (progreso < 1) {
+						requestAnimationFrame(paso);
+					}
+				}
+
+				requestAnimationFrame(paso);
+			}
+
+			document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((enlace) => {
+				enlace.addEventListener('click', (event) => {
+					const id = enlace.getAttribute('href');
+					if (!id) return;
+
+					event.preventDefault();
+					document.getElementById('menu')?.classList.remove('abierto');
+
+					if (id === '#') {
+						scrollSuave(0);
+						return;
+					}
+
+					const destino = document.querySelector(id);
+					if (destino) {
+						const headerAlto = document.querySelector('header')?.offsetHeight ?? 80;
+						const posicion =
+							destino.getBoundingClientRect().top + window.scrollY - headerAlto;
+						scrollSuave(posicion);
+					}
+				});
+			});
+		</script>
+	</body>
+</html>
